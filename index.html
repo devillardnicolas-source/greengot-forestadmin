@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green-Got STACKS — Forest Layer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg: #0a1a0f;
+      --bg-card: #0f261a;
+      --bg-hover: #143825;
+      --green: #00d67d;
+      --green-dim: #00a85f;
+      --orange: #f59e0b;
+      --gray: #6b7280;
+      --purple: #8b5cf6;
+      --blue: #3b82f6;
+      --text: #e8f5e9;
+      --text-dim: #a5d6a7;
+      --text-muted: #78909c;
+      --border: #2e7d32;
+      --forest: #18181b;
+      --forest-accent: #22c55e;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px;
+    }
+    
+    .container { max-width: 1200px; margin: 0 auto; }
+    
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .logo-section { display: flex; align-items: center; gap: 16px; }
+    
+    .logo {
+      width: 56px; height: 56px;
+      background: var(--green);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800; color: var(--bg);
+    }
+    
+    .title-section h1 { font-size: 32px; font-weight: 700; }
+    .title-section .sub { font-size: 14px; color: var(--text-dim); }
+    
+    .meta { text-align: right; }
+    .meta .badge {
+      background: var(--forest-accent);
+      color: var(--forest);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .meta .date { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+    
+    /* Vision Banner */
+    .vision-banner {
+      background: linear-gradient(90deg, rgba(34,197,94,0.15), rgba(139,92,246,0.1));
+      border: 1px solid var(--forest-accent);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .vision-banner strong { color: var(--forest-accent); }
+    .vision-banner em { color: var(--purple); font-style: normal; }
+    
+    /* Section */
+    .section { margin-bottom: 32px; }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .section-bar { width: 4px; height: 28px; border-radius: 2px; }
+    .section-bar.forest { background: var(--forest-accent); }
+    .section-bar.data { background: var(--orange); }
+    .section-bar.agents { background: var(--purple); }
+    .section-bar.ops { background: var(--blue); }
+    
+    .section-title { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+    .section-desc { font-size: 12px; color: var(--text-muted); margin-left: 8px; }
+    
+    /* Architecture Diagram */
+    .arch-container {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    
+    /* Forest Layer Box */
+    .forest-layer {
+      background: linear-gradient(135deg, var(--forest), #1f1f23);
+      border: 2px solid var(--forest-accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    
+    .forest-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(34,197,94,0.3);
+    }
+    
+    .forest-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .forest-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--forest-accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--forest);
+    }
+    
+    .forest-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--forest-accent);
+    }
+    
+    .forest-tags {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .forest-tag {
+      background: rgba(34,197,94,0.2);
+      border: 1px solid rgba(34,197,94,0.4);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 10px;
+      color: var(--forest-accent);
+    }
+    
+    /* Forest Internal Grid */
+    .forest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    
+    .forest-module {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .forest-module:hover {
+      background: rgba(34,197,94,0.1);
+      border-color: rgba(34,197,94,0.3);
+    }
+    
+    .module-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    
+    .module-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    
+    .module-highlight {
+      color: var(--forest-accent);
+      font-weight: 600;
+    }
+    
+    /* Connection Arrows */
+    .connections {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    
+    .connection-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .conn-arrow {
+      color: var(--forest-accent);
+      font-size: 16px;
+    }
+    
+    .conn-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    
+    /* Data Sources Grid */
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    
+    .source-card {
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-left: 3px solid var(--orange);
+    }
+    
+    .source-card:hover {
+      background: var(--bg-hover);
+    }
+    
+    .source-card.database { border-left-color: var(--green); }
+    .source-card.api { border-left-color: var(--blue); }
+    
+    .source-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    
+    .source-type {
+      font-size: 9px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    
+    .source-provides {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    
+    .provides-tag {
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 8px;
+      color: var(--text-dim);
+    }
+    
+    /* Expand Panel */
+    .expand-panel {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      margin-top: 8px;
+      font-size: 10px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+    
+    .source-card.expanded .expand-panel,
+    .forest-module.expanded .expand-panel,
+    .agent-card.expanded .expand-panel,
+    .workflow-card.expanded .expand-panel {
+      display: block;
+    }
+    
+    /* Agents Section */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    
+    .agent-card {
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-left: 3px solid var(--purple);
+    }
+    
+    .agent-card:hover {
+      background: var(--bg-hover);
+    }
+    
+    .agent-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    
+    .agent-type {
+      font-size: 10px;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+    
+    .agent-scope {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    
+    /* Workflow Cards */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    
+    .workflow-card {
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-left: 3px solid var(--blue);
+    }
+    
+    .workflow-card:hover {
+      background: var(--bg-hover);
+    }
+    
+    .workflow-card.critical {
+      border-left-color: var(--orange);
+    }
+    
+    .workflow-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    
+    .workflow-flow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    
+    .flow-step {
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    
+    .flow-step.human { color: var(--blue); border: 1px solid var(--blue); background: transparent; }
+    .flow-step.ai { color: var(--purple); border: 1px solid var(--purple); background: transparent; }
+    .flow-step.auto { color: var(--green); }
+    
+    .flow-arrow { color: var(--text-muted); }
+    
+    /* Human in Loop highlight */
+    .hitl-banner {
+      background: linear-gradient(90deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    
+    .hitl-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+      flex-shrink: 0;
+    }
+    
+    .hitl-content {
+      flex: 1;
+    }
+    
+    .hitl-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    
+    .hitl-desc {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+    
+    /* Footer */
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .forest-grid { grid-template-columns: repeat(2, 1fr); }
+      .sources-grid { grid-template-columns: repeat(3, 1fr); }
+      .agents-grid { grid-template-columns: repeat(2, 1fr); }
+      .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .forest-grid, .sources-grid, .agents-grid, .workflow-grid { grid-template-columns: 1fr; }
+      .header { flex-direction: column; gap: 16px; text-align: center; }
+      .meta { text-align: center; }
+      .forest-header { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-section">
+        <div class="logo">GG</div>
+        <div class="title-section">
+          <h1>GREEN-GOT</h1>
+          <div class="sub">STACKS — Forest Layer</div>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="badge">Forest-Powered</div>
+        <div class="date">Projected Architecture • EP Activated</div>
+      </div>
+    </header>
+    
+    <!-- Vision -->
+    <div class="vision-banner">
+      <strong>Forest Admin</strong> as the <strong>orchestration layer</strong> connecting all data sources — CBS, App Database, KYC provider, AML system, SEPA sponsor. 
+      Unified back-office for ops teams. <em>Human-in-the-loop</em> approval workflows for regulated actions. 
+      <em>MCP</em> interface for AI agents with scoped permissions and full audit trail.
+    </div>
+    
+    <!-- Architecture Diagram -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-bar forest"></div>
+        <h2 class="section-title">ARCHITECTURE</h2>
+        <span class="section-desc">Forest as orchestration layer</span>
+      </div>
+      
+      <div class="arch-container">
+        
+        <!-- Forest Layer -->
+        <div class="forest-layer">
+          <div class="forest-header">
+            <div class="forest-logo">
+              <div class="forest-icon">🌲</div>
+              <span class="forest-name">FOREST ADMIN</span>
+            </div>
+            <div class="forest-tags">
+              <span class="forest-tag">SOC 2</span>
+              <span class="forest-tag">GDPR</span>
+              <span class="forest-tag">Local Agent</span>
+              <span class="forest-tag">MCP Server</span>
+            </div>
+          </div>
+          
+          <div class="forest-grid">
+            <div class="forest-module" onclick="this.classList.toggle('expanded')">
+              <div class="module-title">Back-Office UI</div>
+              <div class="module-desc">Unified interface for all ops teams. CRUD, search, filters, dashboards. <span class="module-highlight">No tab-switching.</span></div>
+              <div class="expand-panel">Drag-and-drop customization. Role-based views. Customer support sees customer data, compliance sees transaction patterns, finance sees reconciliation.</div>
+            </div>
+            
+            <div class="forest-module" onclick="this.classList.toggle('expanded')">
+              <div class="module-title">Workflows</div>
+              <div class="module-desc">Visual workflow builder. <span class="module-highlight">Human + Automation + AI</span> combined in processes.</div>
+              <div class="expand-panel">Onboarding flows, fraud investigation, compliance reviews. Each step can be human task, automated action, or AI agent. Full audit trail.</div>
+            </div>
+            
+            <div class="forest-module" onclick="this.classList.toggle('expanded')">
+              <div class="module-title">Approval Workflows</div>
+              <div class="module-desc"><span class="module-highlight">Human-in-the-loop</span> for critical actions. Request → Review → Execute.</div>
+              <div class="expand-panel">"Trigger with approval" on smart actions. Approval queue. Reject with reason. Perfect for regulated fintech: account blocks, SAR filing, large transfers.</div>
+            </div>
+            
+            <div class="forest-module" onclick="this.classList.toggle('expanded')">
+              <div class="module-title">Roles & Permissions</div>
+              <div class="module-desc">Granular RBAC. <span class="module-highlight">Who sees what, who does what.</span></div>
+              <div class="expand-panel">Segment data by role. Restrict actions. Audit every access. Compliance team can't modify transactions, support can't approve large refunds.</div>
+            </div>
+            
+            <div class="forest-module" onclick="this.classList.toggle('expanded')">
+              <div class="module-title">Smart Actions</div>
+              <div class="module-desc">Custom business logic. <span class="module-highlight">Trigger APIs, webhooks, external tools.</span></div>
+              <div class="expand-panel">Block card, initiate KYC refresh, file SAR, send to AML review. Actions can require approval, have forms, call external APIs.</div>
+            </div>
+            
+            <div class="forest-module" onclick="this.classList.toggle('expanded')">
+              <div class="module-title">MCP Server</div>
+              <div class="module-desc"><span class="module-highlight">AI agent interface.</span> Expose Forest as tools for LLMs.</div>
+              <div class="expand-panel">Agents connect via MCP protocol. Query data, trigger actions — all within Forest's permission system. Scoped access, audit trail, human approval when needed.</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Connections -->
+        <div class="connections">
+          <div class="connection-line">
+            <span class="conn-arrow">↓</span>
+            <span class="conn-label">DB Connection</span>
+            <span class="conn-arrow">↓</span>
+            <span class="conn-label">API Integration</span>
+            <span class="conn-arrow">↓</span>
+            <span class="conn-label">Webhooks</span>
+            <span class="conn-arrow">↓</span>
+          </div>
+        </div>
+        
+        <!-- Data Sources -->
+        <div class="sources-grid">
+          <div class="source-card database" onclick="this.classList.toggle('expanded')">
+            <div class="source-name">CBS (TBD)</div>
+            <div class="source-type">Database • Banking Ledger</div>
+            <div class="source-provides">
+              <span class="provides-tag">Accounts</span>
+              <span class="provides-tag">Balances</span>
+              <span class="provides-tag">Transactions</span>
+            </div>
+            <div class="expand-panel">Core Banking System — source of truth for accounts. Thought Machine, Mambu, Formance, or custom. Forest reads via DB connection or API.</div>
+          </div>
+          
+          <div class="source-card database" onclick="this.classList.toggle('expanded')">
+            <div class="source-name">Green-Got App DB</div>
+            <div class="source-type">Database • Features</div>
+            <div class="source-provides">
+              <span class="provides-tag">Profiles</span>
+              <span class="provides-tag">CO₂</span>
+              <span class="provides-tag">Savings</span>
+            </div>
+            <div class="expand-panel">MongoDB / MS SQL. User preferences, savings pots, CO₂ calculations, feature state. Forest connects directly to this database.</div>
+          </div>
+          
+          <div class="source-card api" onclick="this.classList.toggle('expanded')">
+            <div class="source-name">KYC Provider</div>
+            <div class="source-type">API • Identity</div>
+            <div class="source-provides">
+              <span class="provides-tag">Verification</span>
+              <span class="provides-tag">Documents</span>
+              <span class="provides-tag">Scores</span>
+            </div>
+            <div class="expand-panel">Onfido, Jumio, Ubble, or Veriff. Forest triggers via Smart Actions (re-verify, request docs). Results land in Green-Got DB.</div>
+          </div>
+          
+          <div class="source-card api" onclick="this.classList.toggle('expanded')">
+            <div class="source-name">AML System</div>
+            <div class="source-type">API • Compliance</div>
+            <div class="source-provides">
+              <span class="provides-tag">Screening</span>
+              <span class="provides-tag">Alerts</span>
+              <span class="provides-tag">SAR</span>
+            </div>
+            <div class="expand-panel">ComplyAdvantage, Napier, Unit21. Forest displays alerts, compliance team reviews, actions trigger API calls (clear, escalate, file SAR).</div>
+          </div>
+          
+          <div class="source-card api" onclick="this.classList.toggle('expanded')">
+            <div class="source-name">SEPA Sponsor</div>
+            <div class="source-type">API • Rails</div>
+            <div class="source-provides">
+              <span class="provides-tag">Transfers</span>
+              <span class="provides-tag">Status</span>
+              <span class="provides-tag">Returns</span>
+            </div>
+            <div class="expand-panel">Banking Circle, ClearBank, etc. Forest can display transfer status, trigger recalls via Smart Actions. Reconciliation data syncs to CBS.</div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <!-- AI Agents -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-bar agents"></div>
+        <h2 class="section-title">AI AGENTS (via MCP)</h2>
+        <span class="section-desc">Scoped access, approval-gated actions</span>
+      </div>
+      
+      <div class="agents-grid">
+        <div class="agent-card" onclick="this.classList.toggle('expanded')">
+          <div class="agent-name">Support Agent</div>
+          <div class="agent-type">Dust / Claude / Custom</div>
+          <div class="agent-scope">Read: accounts, transactions, tickets</div>
+          <div class="expand-panel">Queries customer data, summarizes transaction history, drafts responses. Can trigger "request human review" but cannot modify accounts directly.</div>
+        </div>
+        
+        <div class="agent-card" onclick="this.classList.toggle('expanded')">
+          <div class="agent-name">Compliance Agent</div>
+          <div class="agent-type">Internal / n8n workflow</div>
+          <div class="agent-scope">Read: transactions, AML alerts</div>
+          <div class="expand-panel">Monitors transaction patterns, flags anomalies, pre-drafts SAR reports. All actions require human approval before execution.</div>
+        </div>
+        
+        <div class="agent-card" onclick="this.classList.toggle('expanded')">
+          <div class="agent-name">Onboarding Agent</div>
+          <div class="agent-type">Workflow automation</div>
+          <div class="agent-scope">Read: KYC data, verification status</div>
+          <div class="expand-panel">Guides onboarding workflow, checks document completeness, flags edge cases for human review. Can request re-verification via Smart Action.</div>
+        </div>
+        
+        <div class="agent-card" onclick="this.classList.toggle('expanded')">
+          <div class="agent-name">Impact Agent</div>
+          <div class="agent-type">Internal analytics</div>
+          <div class="agent-scope">Read: CO₂ data, project fund flows</div>
+          <div class="expand-panel">Generates impact reports, identifies high-impact users for outreach, suggests project allocations. Read-only, no write permissions.</div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Workflows Examples -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-bar ops"></div>
+        <h2 class="section-title">WORKFLOW EXAMPLES</h2>
+        <span class="section-desc">Human + AI + Automation combined</span>
+      </div>
+      
+      <div class="workflow-grid">
+        <div class="workflow-card" onclick="this.classList.toggle('expanded')">
+          <div class="workflow-name">Customer Onboarding</div>
+          <div class="workflow-flow">
+            <span class="flow-step auto">KYC Submit</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step ai">AI Check</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step human">Human Review</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step auto">Activate</span>
+          </div>
+          <div class="expand-panel">AI pre-screens documents, flags edge cases. Human reviews flagged cases only. Approval activates account in CBS. Full audit trail.</div>
+        </div>
+        
+        <div class="workflow-card critical" onclick="this.classList.toggle('expanded')">
+          <div class="workflow-name">Fraud Investigation</div>
+          <div class="workflow-flow">
+            <span class="flow-step auto">Alert</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step ai">AI Analysis</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step human">Analyst</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step human">Approve</span>
+          </div>
+          <div class="expand-panel">AML system triggers alert. AI summarizes transaction patterns. Analyst reviews. Card block or SAR filing requires manager approval.</div>
+        </div>
+        
+        <div class="workflow-card" onclick="this.classList.toggle('expanded')">
+          <div class="workflow-name">Large Transfer Review</div>
+          <div class="workflow-flow">
+            <span class="flow-step auto">Threshold</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step ai">Risk Score</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step human">Approve</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step auto">Execute</span>
+          </div>
+          <div class="expand-panel">Transfers above €10K trigger workflow. AI scores risk based on history. Human approves or requests more info. Execution via SEPA sponsor API.</div>
+        </div>
+        
+        <div class="workflow-card" onclick="this.classList.toggle('expanded')">
+          <div class="workflow-name">Support Escalation</div>
+          <div class="workflow-flow">
+            <span class="flow-step ai">AI Draft</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step human">Agent Edit</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step auto">Send</span>
+          </div>
+          <div class="expand-panel">AI drafts response from account data. Support agent reviews, edits, sends. Complex cases escalate to specialist with full context.</div>
+        </div>
+        
+        <div class="workflow-card critical" onclick="this.classList.toggle('expanded')">
+          <div class="workflow-name">SAR Filing</div>
+          <div class="workflow-flow">
+            <span class="flow-step ai">AI Draft</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step human">Compliance</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step human">MLRO</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step auto">Submit</span>
+          </div>
+          <div class="expand-panel">AI pre-fills SAR template from transaction data. Compliance officer reviews. MLRO final approval required. Automatic submission to TRACFIN.</div>
+        </div>
+        
+        <div class="workflow-card" onclick="this.classList.toggle('expanded')">
+          <div class="workflow-name">Account Closure</div>
+          <div class="workflow-flow">
+            <span class="flow-step auto">Request</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step ai">Check Balance</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step human">Approve</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step auto">Close</span>
+          </div>
+          <div class="expand-panel">User requests closure. AI verifies zero balance, no pending transactions. Human approves. CBS account closed, data retained per regulation.</div>
+        </div>
+      </div>
+      
+      <!-- Human in the Loop Banner -->
+      <div class="hitl-banner">
+        <div class="hitl-icon">👤</div>
+        <div class="hitl-content">
+          <div class="hitl-title">HUMAN-IN-THE-LOOP — Regulatory Requirement</div>
+          <div class="hitl-desc">
+            In regulated fintech, AI agents <strong>cannot autonomously execute</strong> critical actions. Forest's approval workflows ensure every sensitive action 
+            (account blocks, SAR filing, large transfers) requires human validation. Full audit trail for ACPR compliance.
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+      <span>STACKS v1 • Forest Layer • Projected Architecture</span>
+      <span>Based on Forest Admin docs, MCP protocol, EP regulatory requirements</span>
+    </footer>
+    
+  </div>
+</body>
+</html>
